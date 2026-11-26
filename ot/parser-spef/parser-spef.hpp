@@ -796,7 +796,8 @@ template <> struct Action<RulePortBeg> {
 
 struct RulePort
     : pegtl::seq<
-          pegtl::not_at<TAO_PEGTL_STRING("*D_NET")>, TAO_PEGTL_STRING("*"),
+          pegtl::not_at<TAO_PEGTL_STRING("*D_NET")>, pegtl::not_at<pegtl::eof>,
+          pegtl::opt<pegtl::one<'*'>>,
           pegtl::must<
               RuleToken, RuleSpace, pegtl::must<pegtl::one<'I', 'O', 'B'>>,
               pegtl::star<pegtl::sor<
