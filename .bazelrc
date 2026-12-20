@@ -14,5 +14,11 @@ build:macos --macos_minimum_os=11.0
 build:macos --host_macos_minimum_os=11.0
 build:darwin --config=macos
 
+# Tell apple_support to select its ASan-compatible compile flags.
+build:asan --features=asan
+build:asan --strip=never
+build:asan --copt=-fsanitize=address --copt=-fno-omit-frame-pointer --copt=-g
+build:asan --linkopt=-fsanitize=address
+
 test --test_output=errors
 test --test_timeout=30
